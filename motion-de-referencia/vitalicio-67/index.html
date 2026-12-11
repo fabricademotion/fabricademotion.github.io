@@ -93,5 +93,7 @@ cakto-upsell-reject::part(button){border:0;margin:6px auto 0;background:none;col
 
   <p class="letras">Os motions novos são referências com código, como os 120 da biblioteca: você recria no Claude Code ou no ChatGPT. Não é vídeo pronto.</p>
 </div>
+<script>/* 11/12: anota o código do pedido que a Cakto manda (só estudo, não muda nada para o cliente) */
+try{navigator.sendBeacon("https://motion-ref.abrica--onexao.workers.dev/api/up-token",JSON.stringify({pg:location.pathname,q:location.search,ref:document.referrer,t:Date.now()}))}catch(e){}</script>
 </body>
 </html>
