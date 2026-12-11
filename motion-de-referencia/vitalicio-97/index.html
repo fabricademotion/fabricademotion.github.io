@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<style>html.ver body{opacity:0}html.ver{background:#07060B}html.ver::after{content:"Carregando seu acesso…";position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#9C97B5;font:500 16px system-ui,sans-serif}</style>
+<script>/* 11/12: quem levou o Clube no checkout não vê o upsell do vitalício: vai direto para a área de membros.
+   Em dúvida (sem código, erro ou demora de 3,5 s) mostra a página normal. */
+(function(){try{var ref=new URLSearchParams(location.search).get("refId");if(!ref)return;var h=document.documentElement;h.classList.add("ver");
+var fim=function(){h.classList.remove("ver")},t=setTimeout(fim,3500);
+fetch("https://motion-ref.abrica--onexao.workers.dev/api/tem-clube?ref="+encodeURIComponent(ref)).then(function(r){return r.json()}).then(function(d){clearTimeout(t);
+if(d&&d.clube){location.replace("https://motion-ref.abrica--onexao.workers.dev/entrar")}else fim()}).catch(function(){clearTimeout(t);fim()})}catch(e){document.documentElement.classList.remove("ver")}})();</script>
 <script>/* 11/12: anota o código do pedido que a Cakto manda (só estudo, não muda nada para o cliente) */
 try{navigator.sendBeacon("https://motion-ref.abrica--onexao.workers.dev/api/up-token",JSON.stringify({pg:location.pathname,q:location.search,ref:document.referrer,t:Date.now()}))}catch(e){}</script>
 
