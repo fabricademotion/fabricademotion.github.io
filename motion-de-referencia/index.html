@@ -478,6 +478,7 @@ if(tic())setInterval(tic,1000)})();</script>
     checkout: "https://pay.cakto.com.br/zb269ur_1365264",   // checkout exclusivo do Motion de Referência (R$ 27) na Cakto; nunca usar o da Skill
     whatsapp: "5511968155528",   // número do suporte só com dígitos, com DDI e DDD (ex.: "5511999999999")
     pixel: "1106806325550548",      // pixel da Fábrica de Motion (o mesmo da skill)
+    pixel2: "1723650402762512",     // pixel MOTION BR 2 (conta de anúncios MOTION ES - BRL)
   };
   // repassa a origem do anúncio (UTMs/fbclid) para o checkout, para a Cakto mostrar de onde veio cada venda; guarda por 7 dias para quem volta depois direto
   const RASTRO = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'utm_id', 'fbclid', 'src', 'sck'];
@@ -497,7 +498,7 @@ if(tic())setInterval(tic,1000)})();</script>
   document.querySelectorAll('[data-link="whatsapp"]').forEach(a => { if (CONFIG.whatsapp) a.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("Oi! Tenho uma dúvida sobre o Motion de Referência."); });
   if (CONFIG.pixel) {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;var go=function(){s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)};if(b.readyState==='complete')setTimeout(go,800);else f.addEventListener('load',function(){setTimeout(go,800)})}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', CONFIG.pixel); fbq('track', 'PageView');
+    fbq('init', CONFIG.pixel); if (CONFIG.pixel2) fbq('init', CONFIG.pixel2); fbq('track', 'PageView');
     // o InitiateCheckout fica só com a Cakto (dispara quando o checkout abre); aqui o clique no botão vira um evento próprio, para não contar a mesma pessoa duas vezes
 
   }
