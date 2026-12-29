@@ -122,6 +122,10 @@ if(ja)a.remove();else{a.addEventListener("animationstart",e=>{if(e.animationName
 <script>{
 /* Para vender: coloque o link da Cakto em CHECKOUT. Os dados do anúncio (utm, fbclid) seguem junto. */
 const CHECKOUT="https://pay.cakto.com.br/hrfm9en_1572121";
+/* pixel do Teseu: cole só o número. Vazio = desligado. O InitiateCheckout e a compra ficam com a Cakto, para não contar duas vezes */
+const PIXEL="1533297588737749";
+if(PIXEL){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;const go=()=>{s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)};b.readyState=="complete"?setTimeout(go,800):f.addEventListener("load",()=>setTimeout(go,800))}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+fbq("init",PIXEL);fbq("track","PageView");fbq("track","ViewContent",{content_name:"Teseu",value:47,currency:"BRL"});document.querySelectorAll("[data-checkout]").forEach(b=>b.addEventListener("click",()=>fbq("trackCustom","CliqueComprar",{value:47,currency:"BRL"})))}
 const $=i=>document.getElementById(i),calmo=matchMedia("(prefers-reduced-motion:reduce)").matches,R=v=>(v<0?"− ":"")+"R$\u00a0"+Math.abs(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}),X=v=>v.toFixed(2).replace(".",","),lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),sua=t=>t*t*(3-2*t);
 if(CHECKOUT){const u=new URL(CHECKOUT);new URLSearchParams(location.search).forEach((v,k)=>u.searchParams.set(k,v));document.querySelectorAll("[data-checkout]").forEach(b=>{b.href=u;b.textContent="Quero o Teseu e o código";b.classList.remove("off");b.removeAttribute("aria-disabled");b.removeAttribute("role")})}
 /* pedidos de adaptação */
