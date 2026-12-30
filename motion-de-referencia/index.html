@@ -476,6 +476,7 @@ if(tic())setInterval(tic,1000)})();</script>
   // ===== CONFIG: preencha antes de subir a página =====
   const CONFIG = {
     checkout: "https://pay.cakto.com.br/zb269ur_1365264",   // checkout exclusivo do Motion de Referência (R$ 27) na Cakto; nunca usar o da Skill
+    checkoutB: "https://pay.cakto.com.br/5gda3w4_1584096",  // checkout novo (contador de 15 min + 10 motions extras); teste meio a meio desde 30/12/2026. Deixe "" para desligar
     whatsapp: "5511968155528",   // número do suporte só com dígitos, com DDI e DDD (ex.: "5511999999999")
     pixel: "1106806325550548",      // pixel da Fábrica de Motion (o mesmo da skill)
     pixel2: "1723650402762512",     // pixel MOTION BR 2 (conta de anúncios MOTION ES - BRL)
@@ -489,11 +490,19 @@ if(tic())setInterval(tic,1000)})();</script>
     if (Object.keys(rastro).length) localStorage.setItem('fm_referencias_rastro', JSON.stringify({t: Date.now(), p: rastro}));
     else { const g = JSON.parse(localStorage.getItem('fm_referencias_rastro') || 'null'); if (g && Date.now() - g.t < 7 * 864e5) rastro = g.p; }
   } catch (e) {}
-  const linkCheckout = () => { const u = new URL(CONFIG.checkout); Object.entries(rastro).forEach(([k, v]) => u.searchParams.set(k, v)); return u.toString(); };
+  // teste de checkout: cada pessoa é sorteada uma vez (A = atual, B = novo) e fica sempre no mesmo; ?co=a ou ?co=b força um lado para conferir
+  let lado = 'a';
+  if (CONFIG.checkoutB) {
+    try { lado = localStorage.getItem('fm_ref_checkout') || ''; } catch (e) { lado = ''; }
+    if (lado !== 'a' && lado !== 'b') lado = Math.random() < 0.5 ? 'a' : 'b';
+    if (/^[ab]$/.test(daUrl.get('co') || '')) lado = daUrl.get('co');
+    try { localStorage.setItem('fm_ref_checkout', lado); } catch (e) {}
+  }
+  const linkCheckout = () => { const u = new URL(lado === 'b' ? CONFIG.checkoutB : CONFIG.checkout); Object.entries(rastro).forEach(([k, v]) => u.searchParams.set(k, v)); return u.toString(); };
   document.querySelectorAll('[data-link="checkout"]').forEach(a => { if (CONFIG.checkout) a.href = linkCheckout(); });
   document.querySelectorAll('[data-link="checkout"]').forEach(a => a.addEventListener('click', e => {
     if (!CONFIG.checkout) { e.preventDefault(); const status = document.getElementById('checkout-status'); status.hidden = false; status.scrollIntoView({behavior: 'smooth', block: 'center'}); return; }
-    if (CONFIG.pixel && typeof fbq === 'function') fbq('trackCustom', 'CliqueComprar', {value: 27, currency: 'BRL'});
+    if (CONFIG.pixel && typeof fbq === 'function') fbq('trackCustom', 'CliqueComprar', {value: 27, currency: 'BRL', checkout: lado});
   }));
   document.querySelectorAll('[data-link="whatsapp"]').forEach(a => { if (CONFIG.whatsapp) a.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("Oi! Tenho uma dúvida sobre o Motion de Referência."); });
   if (CONFIG.pixel) {
